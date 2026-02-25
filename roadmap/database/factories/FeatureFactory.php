@@ -3,7 +3,7 @@
 namespace Database\Factories;
 
 use Illuminate\Database\Eloquent\Factories\Factory;
-
+use App\Enums\Feature\FeatureStatus;
 /**
  * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\Feature>
  */
@@ -18,7 +18,7 @@ class FeatureFactory extends Factory
     {
         return [
             'name' => $this->faker->sentence(),
-            'status' => $this->faker->randomElement(['Proposed', 'In Progress', 'Completed', 'Cancelled']),
+            'status' => $this->faker->randomElement(FeatureStatus::cases()),
             'type' => $this->faker->randomElement(['Feature', 'Bug', 'Enhancement']),
             'description' => $this->faker->paragraph(),
             'milestones' => null,

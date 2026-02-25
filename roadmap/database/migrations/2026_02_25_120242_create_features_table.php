@@ -4,6 +4,7 @@ use Database\Factories\FeatureFactory;
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
+use App\Enums\Feature\FeatureStatus;
 
 return new class extends Migration
 {
@@ -15,7 +16,7 @@ return new class extends Migration
         Schema::create('features', function (Blueprint $table) {
            $table->id();
             $table->string('name');
-            $table->string('status')->default('Proposed');
+            $table->string('status')->default(FeatureStatus::Proposed->value);
             $table->string('type')->default('Feature');
             $table->text('description');
             $table->json('milestones')->nullable();
